@@ -1,0 +1,255 @@
+{
+  "run": {
+    "product": "Basmati Rice",
+    "target_country": "United Arab Emirates",
+    "exporter_origin": "India",
+    "generated_at": "2026-08-01T17:19:41+00:00",
+    "llm_backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "scoring_weights": {
+      "buyer_role_fit": 0.35,
+      "product_match": 0.3,
+      "market_fit": 0.15,
+      "evidence_quality": 0.1,
+      "contactability": 0.1
+    },
+    "queries_executed": [
+      "\"Basmati Rice\" importer United Arab Emirates",
+      "\"Basmati Rice\" wholesale distributor United Arab Emirates",
+      "\"Basmati Rice\" importers United Arab Emirates",
+      "مستورد الأرز بسمتي الإمارات",
+      "موزع الأغذية أرز بسمتي دبي",
+      "شركة استيراد وتوزيع أرز بسمتي أبوظبي",
+      "مستورد البضائع الغذائية أرز بسمتي",
+      "مستورد الأرز الهندي دبي",
+      "تاجر الجملة أرز بسمتي الإمارات",
+      "Basmati Rice Trading LLC",
+      "Basmati Rice General Trading LLC",
+      "Basmati Rice importer United Arab Emirates",
+      "Basmati Rice trading LLC United Arab Emirates",
+      "Basmati Rice importer"
+    ],
+    "stats": {
+      "queries_executed": 14,
+      "candidate_domains": 12,
+      "sites_scraped_ok": 11,
+      "pages_scraped": 36,
+      "candidates_evaluated": 11,
+      "evaluation_failures": 1,
+      "returned": 8
+    }
+  },
+  "importers": [
+    {
+      "company_name": "Al Saqar General Trading Establishment",
+      "website": "https://alsaqartrading.com",
+      "relevance_score": 94,
+      "match_reason": "Al Saqar General Trading states it imports and distributes premium Basmati rice brands across the UAE, offering a range of 5‑20 kg packs. This makes it a direct buyer for Indian Basmati rice in the Emirates market. Caveat: its online shop targets retail customers, so bulk import volume may be limited.",
+      "contact_email": "saqartrd@eim.ae",
+      "contact_phone": "+97126777792",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://alsaqartrading.com",
+        "https://alsaqartrading.com/contact-us/",
+        "https://alsaqartrading.com/about-us/",
+        "https://alsaqartrading.com/shop/",
+        "https://alsaqartrading.com/about-us/premium-quality-basmati-rice-importer-in-uae/"
+      ],
+      "company_type": "importer",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 95,
+        "product_match": 95,
+        "market_fit": 95,
+        "evidence_quality": 90,
+        "contactability": 95
+      },
+      "evidence_quote": "importing and distributing high-quality branded Basmati Rice",
+      "notes": ""
+    },
+    {
+      "company_name": "Khadem Sons General Trading CO",
+      "website": "https://www.khademtrading.ae/",
+      "relevance_score": 91,
+      "match_reason": "Khadem Sons General Trading CO states it is the UAE's leading importer of premium super golden basmati rice, directly sourcing South Asian rice for the local market. This makes it a strong potential buyer for Indian basmati rice in the UAE. Caveat: only an email contact is available, no phone or LinkedIn details.",
+      "contact_email": "hkhadim@emirates.net.ae",
+      "contact_phone": "N/A",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.khademtrading.ae/"
+      ],
+      "company_type": "importer",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 95,
+        "product_match": 95,
+        "market_fit": 95,
+        "evidence_quality": 93,
+        "contactability": 60
+      },
+      "evidence_quote": "UAE's leading importer of this finest basmati rice.",
+      "notes": ""
+    },
+    {
+      "company_name": "Vasavi Aged Rice L.L.C",
+      "website": "https://vasavirice.ae",
+      "relevance_score": 86,
+      "match_reason": "The firm describes itself as an import‑export and wholesale supplier of premium rice varieties in the UAE, indicating it sources grain internationally and sells in bulk. Its focus on aged long‑grain rice aligns with Basmati, making it a plausible buyer for Indian Basmati rice in the UAE market. The only caveat is that Basmati is not explicitly named on the pages.",
+      "contact_email": "sales@vasavirice.ae",
+      "contact_phone": "+971558456050",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://vasavirice.ae",
+        "https://vasavirice.ae/about",
+        "https://vasavirice.ae/wholesale-rice-suppliers-in-uae",
+        "https://vasavirice.ae/basmati-rice-export-from-uae-to-india/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 88,
+        "product_match": 78,
+        "market_fit": 92,
+        "evidence_quality": 84,
+        "contactability": 95
+      },
+      "evidence_quote": "Vasavi Aged Rice L.L.C is a leading import‑export company in the UAE, specializing in premium‑quality rice, sugar, bajra, pulses, and sunflower oil.",
+      "notes": ""
+    },
+    {
+      "company_name": "Noon",
+      "website": "https://noon.com",
+      "relevance_score": 51,
+      "match_reason": "Noon is a UAE‑based online retailer that lists a large selection of basmati rice for sale in Dubai and Abu Dhabi, showing they buy the product to sell locally. It does not state that it imports the rice directly, so its buying role is weaker than a dedicated importer. No contact details are available on the site.",
+      "contact_email": "N/A",
+      "contact_phone": "N/A",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://noon.com",
+        "https://www.noon.com/uae-ar/grocery-store/dried-beans-grains-and-rice/rice/basmati-rice/",
+        "https://www.noon.com/uae-ar/grocery-store/dried-beans-grains-and-rice/rice/",
+        "https://www.noon.com/uae-ar/basmati-rice-5kg/Z9EE613A4D47BA734F0D0Z/p/",
+        "https://www.noon.com/uae-ar/basmati-rice-xxxl-long-grain-5kg/ZF06839D58F4EE23BA7FEZ/p/",
+        "https://www.noon.com/uae-ar/indian-1121-basmati-rice-10kg/N46803419A/p/",
+        "https://www.noon.com/uae-ar/basmati-rice-5kg/N38357100A/p/"
+      ],
+      "company_type": "retailer",
+      "confidence": "low",
+      "score_breakdown": {
+        "buyer_role_fit": 45,
+        "product_match": 95,
+        "market_fit": 90,
+        "evidence_quality": 30,
+        "contactability": 0
+      },
+      "evidence_quote": "أكبر تشكيلة من أرز بسمتي في الإمارات",
+      "notes": "capped: website content unavailable; adjusted: low model confidence; scrape: homepage unreachable (blocked, offline, or robots-disallowed)"
+    },
+    {
+      "company_name": "AHK Rice",
+      "website": "https://ahkrice.com",
+      "relevance_score": 35,
+      "match_reason": "AHK Rice is a Pakistan‑based exporter of Basmati rice varieties and lists the UAE among its export markets, showing they have trade channels into the United Arab Emirates. However, the site describes itself only as an exporter, not as an importer or distributor, so it is unlikely to be a buyer for Indian Basmati rice.",
+      "contact_email": "info@ahkrice.com",
+      "contact_phone": "+92 308 836 7755",
+      "contact_linkedin": "https://www.linkedin.com/company/ahk-rice",
+      "sources_used": [
+        "https://ahkrice.com",
+        "https://ahkrice.com/contact/",
+        "https://ahkrice.com/about/",
+        "https://ahkrice.com/basmati/",
+        "https://ahkrice.com/export/uae/",
+        "https://ahkrice.com/rice-guide/what-foreign-matter-limits-do-uae-rice-importers-require-from-pakistan-suppliers/"
+      ],
+      "company_type": "exporter",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 5,
+        "product_match": 95,
+        "market_fit": 85,
+        "evidence_quality": 95,
+        "contactability": 95
+      },
+      "evidence_quote": "Pakistan’s Leading Rice Exporter",
+      "notes": "capped: not judged a buyer-side company"
+    },
+    {
+      "company_name": "Alstoe India Exports",
+      "website": "https://alstoeindiaexports.com",
+      "relevance_score": 35,
+      "match_reason": "Alstoe India Exports markets itself as an agro products exporter that supplies Basmati rice to buyers in the United Arab Emirates. It lists UAE among its target markets and offers the exact product the Indian exporter wants to sell. However, the site never states that Alstoe imports or purchases rice itself, so it is not a likely buyer.",
+      "contact_email": "sales@alstoeindiaexports.com",
+      "contact_phone": "+918595502646",
+      "contact_linkedin": "https://linkedin.com/in/vinayak-singhal-093a80171",
+      "sources_used": [
+        "https://alstoeindiaexports.com",
+        "https://alstoeindiaexports.com/contact-us/",
+        "https://alstoeindiaexports.com/about-alstoe/",
+        "https://alstoeindiaexports.com/products/",
+        "https://alstoeindiaexports.com/basmati-rice-uae/"
+      ],
+      "company_type": "exporter",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 10,
+        "product_match": 95,
+        "market_fit": 95,
+        "evidence_quality": 92,
+        "contactability": 95
+      },
+      "evidence_quote": "Agro Products Exporter from India",
+      "notes": "capped: not judged a buyer-side company"
+    },
+    {
+      "company_name": "Ewebblers",
+      "website": "https://ewebblers.com",
+      "relevance_score": 35,
+      "match_reason": "Ewebblers is an Indian company that describes itself as a Basmati rice exporter, with no statement of importing or sourcing for the UAE market. It offers export services to many countries but provides no evidence of local UAE operations or buying activity. The main caveat is the lack of any import or distribution role in the UAE, making it unsuitable as a buyer.",
+      "contact_email": "business@ewebblers.com",
+      "contact_phone": "+91-99150-68470",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://ewebblers.com",
+        "https://ewebblers.com/contact.php",
+        "https://ewebblers.com/about.php",
+        "https://ewebblers.com/products/1121-basmati-rice"
+      ],
+      "company_type": "exporter",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 10,
+        "product_match": 95,
+        "market_fit": 15,
+        "evidence_quality": 70,
+        "contactability": 90
+      },
+      "evidence_quote": "We proudly exporting the top quality Basmati rice in more than 15 countries.",
+      "notes": "capped: not judged a buyer-side company"
+    },
+    {
+      "company_name": "DMS Trading Company",
+      "website": "https://www.dmstradingcompany.com/",
+      "relevance_score": 35,
+      "match_reason": "DMS Trading Company is an Indian agro‑products exporter that lists Basmati rice in its catalogue and offers international supply, but it does not state any import or distribution activity in the United Arab Emirates. This makes it unlikely to be a direct buyer for your rice in that market. The main caveat is the lack of any UAE presence or buyer role on the site.",
+      "contact_email": "dmstradingcompany1212@gmail.com",
+      "contact_phone": "+91-9902475761",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.dmstradingcompany.com/",
+        "https://www.dmstradingcompany.com/contact-us.html",
+        "https://www.dmstradingcompany.com/united-arab-emirates/basmati-rice.html"
+      ],
+      "company_type": "exporter",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 15,
+        "product_match": 92,
+        "market_fit": 15,
+        "evidence_quality": 55,
+        "contactability": 95
+      },
+      "evidence_quote": "Our name supplies and exports high-quality agro products.",
+      "notes": "capped: not judged a buyer-side company"
+    }
+  ]
+}

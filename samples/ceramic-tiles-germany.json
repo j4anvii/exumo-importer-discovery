@@ -1,0 +1,254 @@
+{
+  "run": {
+    "product": "Ceramic Tiles",
+    "target_country": "Germany",
+    "exporter_origin": "India",
+    "generated_at": "2026-08-01T17:06:56+00:00",
+    "llm_backend": "groq",
+    "model": "openai/gpt-oss-120b",
+    "scoring_weights": {
+      "buyer_role_fit": 0.35,
+      "product_match": 0.3,
+      "market_fit": 0.15,
+      "evidence_quality": 0.1,
+      "contactability": 0.1
+    },
+    "queries_executed": [
+      "\"Ceramic Tiles\" importer Germany",
+      "\"Ceramic Tiles\" wholesale distributor Germany",
+      "\"Ceramic Tiles\" importers Germany",
+      "Keramikfliesen Importeur Deutschland",
+      "Bodenfliesen Großhändler",
+      "Wandfliesen Import",
+      "Fliesen Lieferant Berlin",
+      "Keramikfliesen Handel München",
+      "Fliesen Importeur Hamburg",
+      "Ceramic Tiles Import Export GmbH",
+      "Ceramic Tiles Handelsgesellschaft mbH",
+      "Ceramic Tiles Vertriebs GmbH",
+      "Ceramic Tiles Importeur Germany",
+      "Ceramic Tiles Großhändler Germany"
+    ],
+    "stats": {
+      "queries_executed": 14,
+      "candidate_domains": 12,
+      "sites_scraped_ok": 9,
+      "pages_scraped": 28,
+      "candidates_evaluated": 11,
+      "evaluation_failures": 1,
+      "returned": 8
+    }
+  },
+  "importers": [
+    {
+      "company_name": "Bayerischer Fliesenhandel GmbH",
+      "website": "https://bayerischer-fliesenhandel.de",
+      "relevance_score": 91,
+      "match_reason": "The Bayerischer Fliesenhandel GmbH is a Munich‑based tile wholesaler that explicitly markets a wide range of Keramikfliesen from German and international manufacturers, making it a direct buyer of ceramic tiles for the German market. Its role as a \"Fliesen‑Großhändler\" implies regular import and distribution of such products. Caveat: the firm already offers its own house brand and may have established supplier contracts, which could limit openness to new sources.",
+      "contact_email": "einkauf@bay-fh.de",
+      "contact_phone": "+49895470750",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://bayerischer-fliesenhandel.de",
+        "https://bayerischer-fliesenhandel.de/kontakt-anfahrt/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 85,
+        "product_match": 95,
+        "market_fit": 95,
+        "evidence_quality": 90,
+        "contactability": 95
+      },
+      "evidence_quote": "In unserem Hause bieten wir Ihnen als Fliesen‑Großhändler eine riesige Auswahl an Fliesen für Ihr Bauprojekt.",
+      "notes": ""
+    },
+    {
+      "company_name": "Fliesenhandel Schittek GmbH",
+      "website": "https://www.fliesenhandel-schittek.de/",
+      "relevance_score": 89,
+      "match_reason": "Fliesenhandel Schittek GmbH runs Germany's largest tile archive, sourcing and stocking over 80,000 ceramic tiles from worldwide suppliers and shipping them nationwide. Their business model centers on importing and distributing replacement and vintage ceramic tiles, making them a credible buyer for Indian ceramic tile producers. Caveat: their primary focus is on replacement/vintage tiles, not new‑build construction tiles.",
+      "contact_email": "info@fliesenhandel-schittek.de",
+      "contact_phone": "+49407458850",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.fliesenhandel-schittek.de/",
+        "https://www.fliesenhandel-schittek.de/kontakt/",
+        "https://www.fliesenhandel-schittek.de/ueber-uns/",
+        "https://www.fliesenhandel-schittek.de/ersatzfliesen/",
+        "https://www.fliesenhandel-schittek.de/en/home/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 80,
+        "product_match": 95,
+        "market_fit": 95,
+        "evidence_quality": 85,
+        "contactability": 95
+      },
+      "evidence_quote": "Wir sichern stets die passende Ersatzfliese für Ihre Reparatur, indem wir deutschlandweit Industriefliesen beschaffen und archivieren.",
+      "notes": ""
+    },
+    {
+      "company_name": "Ceramics-Vertrieb",
+      "website": "https://ceramics-vertrieb.de",
+      "relevance_score": 78,
+      "match_reason": "Ceramics‑Vertrieb is a German building‑materials wholesaler that lists \"Fliesen\" (ceramic tiles) among its core product ranges, indicating they purchase tiles for resale to contractors and DIY customers. Their full‑service model and local presence make them a credible buyer for Indian tile exporters. The site does not explicitly state that they import, so import capacity is inferred rather than confirmed.",
+      "contact_email": "info@ceramics-vertrieb.de",
+      "contact_phone": "+4971635355682",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://ceramics-vertrieb.de",
+        "https://ceramics-vertrieb.de/index.html",
+        "https://ceramics-vertrieb.de/page3.html",
+        "https://www.ceramics-vertrieb.de/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "medium",
+      "score_breakdown": {
+        "buyer_role_fit": 55,
+        "product_match": 95,
+        "market_fit": 90,
+        "evidence_quality": 70,
+        "contactability": 95
+      },
+      "evidence_quote": "Was mit dem Handel von Fliesen und Bodenbelägen begann, hat sich inzwischen zu einem umfassenden Leistungs‑ und Serviceangebot entwickelt",
+      "notes": ""
+    },
+    {
+      "company_name": "Koczwara Vertriebs-GmbH",
+      "website": "https://koczwara-vertrieb.de",
+      "relevance_score": 58,
+      "match_reason": "Koczwara Vertriebs-GmbH is a German wholesale distributor of flooring and wall‑covering products, including smart wall tiles, serving the Fachhandel market. Their large inventory and international sales suggest they source products for German retailers, making them a plausible buyer for Indian ceramic tiles. However, the site does not explicitly state they import ceramic floor tiles, so demand is uncertain.",
+      "contact_email": "N/A",
+      "contact_phone": "N/A",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://koczwara-vertrieb.de",
+        "https://koczwara-vertrieb.de/Footer/Unternehmen/Kontakt/",
+        "https://koczwara-vertrieb.de/UEber-uns/",
+        "https://koczwara-vertrieb.de/en/Flooring/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "medium",
+      "score_breakdown": {
+        "buyer_role_fit": 55,
+        "product_match": 65,
+        "market_fit": 90,
+        "evidence_quality": 45,
+        "contactability": 10
+      },
+      "evidence_quote": "Koczwara entwickelt und vertreibt exklusive Produktmarken an den Fachhandel.",
+      "notes": ""
+    },
+    {
+      "company_name": "TilesGranit",
+      "website": "https://tilesgranit.de",
+      "relevance_score": 51,
+      "match_reason": "TilesGranit appears to sell ceramic tiles to German customers, as shown by its German-language site title. This makes it a potential buyer for Indian tile exporters, but the site provides no explicit statement of importing or wholesale activity. No contact details are available, limiting outreach.",
+      "contact_email": "N/A",
+      "contact_phone": "N/A",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://tilesgranit.de",
+        "https://www.tilesgranit.de/keramikfliesen",
+        "https://www.tilesgranit.de/Feinsteinzeugfliesen?srsltid=AfmBOoo5p0up6ovtccW47otBbiZiSSMCG9KKoOL9Sk1oP4h9zYhhyDQ4"
+      ],
+      "company_type": "retailer",
+      "confidence": "low",
+      "score_breakdown": {
+        "buyer_role_fit": 40,
+        "product_match": 90,
+        "market_fit": 90,
+        "evidence_quality": 30,
+        "contactability": 0
+      },
+      "evidence_quote": "Keramikfliesen Kaufen – Keramische Fliesen für innen, außen, Großformat",
+      "notes": "capped: website content unavailable; adjusted: low model confidence; scrape: homepage unreachable (blocked, offline, or robots-disallowed)"
+    },
+    {
+      "company_name": "GAIL Ceramics International GmbH",
+      "website": "https://www.gail.de/",
+      "relevance_score": 35,
+      "match_reason": "The firm is a German manufacturer of architecture and pool ceramic tiles, explicitly positioning itself as a \"Hersteller für Architektur Keramik\". As a producer it sources raw materials rather than importing finished tiles, so it is unlikely to buy Indian ceramic tiles. The main caveat is no evidence of any import or wholesale distribution function.",
+      "contact_email": "sales@gail.de",
+      "contact_phone": "+49 641 46092929",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.gail.de/",
+        "https://www.gail.de/hersteller-fuer-keramik-fliesen/impressum-gail-ceramics-international-gmbh",
+        "https://www.gail.de/unternehmen",
+        "https://www.gail.de/produkte",
+        "https://www.gail.de/en/manufacturer-of-ceramic-tiles"
+      ],
+      "company_type": "manufacturer",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 10,
+        "product_match": 95,
+        "market_fit": 95,
+        "evidence_quality": 90,
+        "contactability": 95
+      },
+      "evidence_quote": "Hersteller für Architektur Keramik",
+      "notes": "capped: not judged a buyer-side company"
+    },
+    {
+      "company_name": "Skytouch Ceramic Pvt. Ltd.",
+      "website": "https://skytouchceramic.com",
+      "relevance_score": 35,
+      "match_reason": "Skytouch Ceramic is an Indian manufacturer and exporter of porcelain and ceramic tiles, as shown on its own site. It has no German office, local address, or statement of importing/distributing tiles in Germany, so it does not act as a buyer there. The main caveat is the lack of any evidence of German import activity.",
+      "contact_email": "info@skytouchceramic.com",
+      "contact_phone": "+917046690666",
+      "contact_linkedin": "https://www.linkedin.com/company/skytouch-ceramic-pvt-ltd",
+      "sources_used": [
+        "https://skytouchceramic.com",
+        "https://skytouchceramic.com/contact",
+        "https://skytouchceramic.com/about",
+        "https://skytouchceramic.com/catalogue",
+        "https://skytouchceramic.com/pages/premium-ceramic-tiles-exporter-supplier-in-germany",
+        "https://skytouchceramic.com/location/best-tiles-manufacturer-in-germany"
+      ],
+      "company_type": "manufacturer",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 5,
+        "product_match": 95,
+        "market_fit": 10,
+        "evidence_quality": 80,
+        "contactability": 90
+      },
+      "evidence_quote": "Biggest Tile Manufacturer & Exporter in India",
+      "notes": "capped: not judged a buyer-side company"
+    },
+    {
+      "company_name": "Ceroto Tiles",
+      "website": "https://cerototiles.com",
+      "relevance_score": 35,
+      "match_reason": "Ceroto Tiles is an Indian manufacturer and exporter of porcelain and ceramic tiles, explicitly stating \"WE EXPORT WORLDWIDE\" and listing only an Indian address and contacts. There is no indication of importing, wholesaling, or having a German operation, so it is unlikely to act as a buyer in Germany. Caveat: the company could still source locally in Germany, but this is not mentioned on the site.",
+      "contact_email": "export@cerototiles.in",
+      "contact_phone": "++919586310209",
+      "contact_linkedin": "https://www.linkedin.com/in/prashant-bopaliya-5775a5132",
+      "sources_used": [
+        "https://cerototiles.com",
+        "https://cerototiles.com/contact",
+        "https://cerototiles.com/about-us",
+        "https://cerototiles.com/e-catalogue",
+        "https://cerototiles.com/location/best-tiles-manufacturer-and-supplier-in-germany"
+      ],
+      "company_type": "exporter",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 10,
+        "product_match": 95,
+        "market_fit": 10,
+        "evidence_quality": 80,
+        "contactability": 60
+      },
+      "evidence_quote": "WE EXPORT WORLDWIDE With more than two decades of experience, ceroto has emerged as top-notch tiles exported in Morbi, India.",
+      "notes": "capped: not judged a buyer-side company"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Secrets. Broad glob on purpose: ".env.txt" is a common Windows "Save As"
+# artefact that a bare ".env" rule would not catch.
+.env
+.env.*
+*.env
+!.env.example
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
