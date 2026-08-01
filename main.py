@@ -337,8 +337,8 @@ def discover(
     backend: str = typer.Option(
         "auto", "--backend",
         help=(
-            "LLM backend: 'anthropic' (API key), 'claude-cli' (headless Claude Code, no key), "
-            "'groq' (free key), or 'auto' to pick the first that is usable."
+            "LLM backend: 'claude-cli' (headless Claude Code, no API key), 'anthropic' "
+            "(API key), 'groq' (free key), or 'auto' to pick the first that is usable."
         ),
     ),
     model: str = typer.Option(

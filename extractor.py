@@ -61,6 +61,10 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5")
 
+#: Pinned for the CLI backend. Without it the CLI chooses per call and can route
+#: to a smaller model, which makes scores inconsistent across a single run.
+DEFAULT_CLI_MODEL = os.getenv("CLAUDE_CLI_MODEL", "claude-sonnet-5")
+
 #: Longest single sleep inside a retry. Token windows refill about once a minute,
 #: so anything beyond this is an outlier hint not worth honouring literally.
 MAX_RETRY_WAIT_SECONDS = 70.0
@@ -464,12 +468,12 @@ def _fallback_contact(chosen: str, allowed: Sequence[str]) -> str:
 # user prompt, return an object matching this Pydantic schema". Three backends provide
 # it, so the tool runs whether or not the operator holds an Anthropic API key:
 #
-#   anthropic   Anthropic API + native structured output (messages.parse).
-#               The reference implementation, and what the brief specifies.
 #   claude-cli  Headless Claude Code (`claude -p`), authenticated by the operator's
-#               existing Claude subscription. No API key. Still Claude, so model
-#               behaviour matches the reference path; slower, and JSON is prompted
-#               rather than schema-enforced.
+#               existing Claude subscription. No API key, so this is the default.
+#               Slower (a process per call) and JSON is prompted rather than
+#               schema-enforced, but it reads the full evidence bundle.
+#   anthropic   Anthropic API + native structured output (messages.parse).
+#               Fastest and fully parallel where a funded key exists.
 #   groq        Groq's OpenAI-compatible endpoint. Free key, very fast, JSON mode.
 #               Useful when throughput matters more than model parity.
 #
@@ -688,7 +692,7 @@ class ClaudeCLIBackend(LLMBackend):
                 "(https://claude.com/product/claude-code), or use --backend groq."
             )
         self.executable = executable
-        self.model = model or ""  # empty -> whatever the CLI is configured to use
+        self.model = model or DEFAULT_CLI_MODEL
         self.timeout = timeout
 
     def probe(self) -> None:
@@ -755,6 +759,13 @@ class ClaudeCLIBackend(LLMBackend):
         except json.JSONDecodeError:
             # Older/plain output modes return the reply directly.
             return _validate(stdout, schema)
+
+        # The CLI picks the model itself unless --model was passed. Capture whichever
+        # one answered so the run's audit trail names it.
+        if not self.model:
+            used = envelope.get("modelUsage")
+            if isinstance(used, dict) and used:
+                self.model = next(iter(used))
 
         result = str(envelope.get("result", ""))
         if envelope.get("is_error"):
@@ -925,9 +936,9 @@ def resolve_backend(name: str = "auto", *, model: str | None = None) -> LLMBacke
     """
     Build a backend by name, or auto-detect one.
 
-    Auto-detection order reflects both fidelity to the brief and cost of setup:
-    a real Anthropic key first, then the Claude CLI (still Claude, zero signup),
-    then Groq.
+    Auto-detection prefers the option most people can actually run: the Claude CLI
+    needs no API key and no billing setup, only a one-time ``/login``. A direct
+    Anthropic key comes next (faster and fully parallel where one exists), then Groq.
     """
     name = (name or "auto").strip().lower()
 
@@ -947,7 +958,7 @@ def resolve_backend(name: str = "auto", *, model: str | None = None) -> LLMBacke
         )
 
     attempts: list[str] = []
-    for factory in (AnthropicAPIBackend, ClaudeCLIBackend, GroqBackend):
+    for factory in (ClaudeCLIBackend, AnthropicAPIBackend, GroqBackend):
         try:
             return _ready(factory(model=model))  # type: ignore[call-arg]
         except ExtractionError as exc:

@@ -86,6 +86,21 @@ _VALID_EMAIL_TLDS: frozenset[str] = frozenset(
 )
 
 _EMAIL_JUNK_LOCALS = frozenset({"example", "email", "your", "name", "user", "someone", "test"})
+
+# System-generated mailboxes that are technically valid but useless to a salesperson:
+# Microsoft tenant routing addresses, and GUID-style local parts left behind by
+# form builders and email-obfuscation scripts.
+_EMAIL_MACHINE_DOMAINS = (".onmicrosoft.com", ".sentry.io", ".mail.protection.outlook.com")
+_GUID_LOCAL_RE = re.compile(r"^[a-z]?[0-9a-f]{16,}$", re.I)
+
+# Right-to-left pages wrap phone numbers in bidi control characters and pad them
+# with non-breaking spaces. Both are invisible, survive a naive strip(), and would
+# be copied into a CSV or a click-to-call link as broken text.
+_INVISIBLE_RE = re.compile(r"[​-‏‪-‮⁦-⁩؜﻿]")
+
+
+def _strip_invisible(value: str) -> str:
+    return _INVISIBLE_RE.sub("", value).replace(" ", " ")
 _EMAIL_JUNK_DOMAINS = (
     "example.com", "sentry.io", "wixpress.com", "domain.com", "email.com",
     "yourcompany.com", "sentry-cdn.com", "schema.org", "w3.org", "googleapis.com",
@@ -195,7 +210,7 @@ class SiteEvidence:
 
 
 def _clean_email(raw: str, site_domain: str = "") -> str | None:
-    email = raw.strip().strip(".,;:<>()[]'\"").lower()
+    email = _strip_invisible(raw).strip().strip(".,;:<>()[]'\"").lower()
     if not email or email.count("@") != 1 or len(email) > 80 or ".." in email:
         return None
     local, _, domain = email.partition("@")
@@ -204,6 +219,11 @@ def _clean_email(raw: str, site_domain: str = "") -> str | None:
     if local in _EMAIL_JUNK_LOCALS:
         return None
     if any(domain.endswith(junk) for junk in _EMAIL_JUNK_DOMAINS):
+        return None
+    if any(domain.endswith(junk) for junk in _EMAIL_MACHINE_DOMAINS):
+        return None
+    # A hex blob for a local part is a machine mailbox, not a person or a department.
+    if _GUID_LOCAL_RE.match(local.replace("-", "")):
         return None
     tld = domain.rsplit(".", 1)[-1]
     # Accept unusual TLDs only when the address is on the company's own domain.
@@ -214,7 +234,7 @@ def _clean_email(raw: str, site_domain: str = "") -> str | None:
 
 def _clean_phone(raw: str) -> str | None:
     """Keep only strings that plausibly are dialable numbers."""
-    candidate = re.sub(r"\s{2,}", " ", raw.strip().strip(".,;:-/"))
+    candidate = re.sub(r"\s{2,}", " ", _strip_invisible(raw).strip().strip(".,;:-/"))
     # Sources sometimes concatenate a literal "+" with an already-prefixed number,
     # yielding "++4915…". Collapse to a single leading plus.
     candidate = re.sub(r"^\++", "+", candidate)

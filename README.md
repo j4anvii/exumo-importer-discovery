@@ -169,9 +169,14 @@ implementations, chosen with `--backend`:
 
 | Backend | Auth | Structured output | Notes |
 |---|---|---|---|
-| `anthropic` | `ANTHROPIC_API_KEY` | Native, via `messages.parse` | Reference path, fastest, fully parallel |
-| `claude-cli` | Existing Claude Code login, no key | Prompted JSON, validated and repaired | Slower, one process per call |
-| `groq` | Free `GROQ_API_KEY` | Enforced `json_schema` | Very fast, tight free-tier quotas |
+| `claude-cli` (default) | Existing Claude Code login, no key | Prompted JSON, validated and repaired | One process per call, so slower, but reads the full evidence bundle |
+| `anthropic` | `ANTHROPIC_API_KEY` | Native, via `messages.parse` | Fastest and fully parallel where a funded key exists |
+| `groq` | Free `GROQ_API_KEY` | Enforced `json_schema` | Very fast, but tight free-tier quotas force a smaller evidence budget |
+
+`claude-cli` is the default because it needs no API key and no billing setup, just a one-time
+`/login`. It pins `claude-sonnet-5` by default (override with `--model` or `$CLAUDE_CLI_MODEL`),
+because left to itself the CLI picks a model per call and can route to a smaller one, which makes
+scores inconsistent within a single run.
 
 Only the transport differs. Prompts, schemas, weights and ceilings are shared, so switching backends
 changes the judgement quality but never the ranking methodology.
@@ -185,6 +190,9 @@ Two details that mattered in practice:
 * Parallelism is a property of the backend, not a user setting. `claude-cli` spawns a process per
   call and is capped at 3 concurrent; `groq` is capped at 1 and paces itself against its own quota
   headers. `--workers` is an upper bound.
+* The `claude-cli` backend reads the model that actually answered out of the CLI response envelope
+  and records it in the run's JSON, so the audit trail names a real model rather than just the
+  backend.
 
 ### 3.8 Model choice
 
@@ -307,8 +315,8 @@ the same host collapse to the higher-scoring record.
 
 ## 7. Setup
 
-Requires Python 3.10 or newer, and one of: an Anthropic API key, a logged-in Claude Code CLI, or a
-free Groq key.
+Requires Python 3.10 or newer, and one of: a logged-in Claude Code CLI (no API key needed), an
+Anthropic API key, or a free Groq key.
 
 ```bash
 git clone https://github.com/j4anvii/exumo-importer-discovery.git
@@ -325,22 +333,24 @@ pip install -r requirements.txt
 
 Then pick one backend.
 
-**Option A, Anthropic API.** The reference path: native structured output, fastest, fully parallel.
-
-```bash
-export ANTHROPIC_API_KEY="sk-ant-..."        # macOS/Linux
-setx ANTHROPIC_API_KEY "sk-ant-..."          # Windows, then open a new shell
-```
-
-**Option B, Claude Code CLI.** No API key needed if you already have Claude Code. Log in once:
+**Option A, Claude Code CLI (default, no API key).** Uses an existing Claude subscription. Log in
+once:
 
 ```bash
 claude          # type /login, complete the browser flow, then exit
-python main.py -p "Ceramic Tiles" -c "Germany" --backend claude-cli
+python main.py -p "Ceramic Tiles" -c "Germany"
 ```
 
 A terminal `/login` is required even if you use Claude Code elsewhere, because a spawned subprocess
 does not inherit another session's auth.
+
+**Option B, Anthropic API.** Native structured output, fastest, fully parallel.
+
+```bash
+export ANTHROPIC_API_KEY="sk-ant-..."        # macOS/Linux
+setx ANTHROPIC_API_KEY "sk-ant-..."          # Windows, then open a new shell
+python main.py -p "Ceramic Tiles" -c "Germany" --backend anthropic
+```
 
 **Option C, Groq.** Free key at [console.groq.com/keys](https://console.groq.com/keys), no card
 required.
@@ -365,7 +375,7 @@ Any of these can go in a `.env` file next to `main.py` instead. See `.env.exampl
 | `--region` | auto | Search locale, derived from `--country` unless set |
 | `--max-pages` | 4 | Pages fetched per website |
 | `-w, --workers` | 6 | Thread pool size, capped per backend |
-| `--backend` | auto | `anthropic`, `claude-cli`, `groq`, or `auto` |
+| `--backend` | auto | `claude-cli` (tried first), `anthropic`, `groq`, or `auto` |
 | `--model` | backend default | Model id for the chosen backend |
 | `--query-expansion / --no-query-expansion` | on | Search term localisation |
 | `--respect-robots / --ignore-robots` | respect | robots.txt handling |
@@ -389,82 +399,84 @@ Any of these can go in a `.env` file next to `main.py` instead. See `.env.exampl
 
 ## 8. Sample results
 
-Three product and country combinations. Full JSON with per-criterion breakdowns, evidence quotes
-and the exact queries executed, plus CSV, are committed under `samples/`.
+Three product and country combinations, all run with the default `claude-cli` backend on
+`claude-sonnet-5`. Full JSON with per-criterion breakdowns, evidence quotes and the exact queries
+executed, plus CSV, are committed under `samples/`.
 
 ```bash
-python main.py -p "Ceramic Tiles"    -c "Germany"              -n 8 -o samples/ceramic-tiles-germany.json        --csv samples/ceramic-tiles-germany.csv
-python main.py -p "Basmati Rice"     -c "United Arab Emirates" -n 8 -o samples/basmati-rice-uae.json             --csv samples/basmati-rice-uae.csv
-python main.py -p "Cotton Bed Linen" -c "Netherlands"          -n 8 -o samples/cotton-bed-linen-netherlands.json --csv samples/cotton-bed-linen-netherlands.csv
+python main.py -p "Ceramic Tiles"    -c "Germany"              -n 8 --max-candidates 12 -o samples/ceramic-tiles-germany.json        --csv samples/ceramic-tiles-germany.csv
+python main.py -p "Basmati Rice"     -c "United Arab Emirates" -n 8 --max-candidates 12 -o samples/basmati-rice-uae.json             --csv samples/basmati-rice-uae.csv
+python main.py -p "Cotton Bed Linen" -c "Netherlands"          -n 8 --max-candidates 12 -o samples/cotton-bed-linen-netherlands.json --csv samples/cotton-bed-linen-netherlands.csv
 ```
 
-These runs used `--backend groq`. Each JSON records its own backend and model, and the three
-samples were not all judged by the same model, because free-tier daily token caps forced a switch
-partway through. Scores are comparable within a file rather than across files.
+All three evaluated 12 of 12 candidates with no failures.
 
 ### 8.1 Ceramic Tiles to Germany
 
-`openai/gpt-oss-120b`, 11 of 12 candidates evaluated.
-
 | # | Score | Type | Company | Email | Phone |
 |---|---|---|---|---|---|
-| 1 | 91 | wholesale_distributor | Bayerischer Fliesenhandel GmbH | `einkauf@bay-fh.de` | +49 89 5470750 |
-| 2 | 89 | wholesale_distributor | Fliesenhandel Schittek GmbH | `info@fliesenhandel-schittek.de` | +49 40 7458850 |
-| 3 | 78 | wholesale_distributor | Ceramics-Vertrieb | `info@ceramics-vertrieb.de` | +49 7163 5355682 |
-| 4 | 58 | wholesale_distributor | Koczwara Vertriebs-GmbH | N/A | N/A |
-| 5 | 51 | retailer | TilesGranit | N/A | N/A |
-| 6 | 35 | manufacturer | GAIL Ceramics International GmbH | `sales@gail.de` | +49 641 46092929 |
-| 7 | 35 | manufacturer | Skytouch Ceramic Pvt. Ltd. | `info@skytouchceramic.com` | +91 7046690666 |
-| 8 | 35 | exporter | Ceroto Tiles | `export@cerototiles.in` | +91 9586310209 |
+| 1 | 88 | wholesale_distributor | Bayerischer Fliesenhandel GmbH | `einkauf@bay-fh.de` | 0049 89 54707535 |
+| 2 | 51 | wholesale_distributor | Fliesen-Zentrum Deutschland GmbH | N/A | N/A |
+| 3 | 35 | manufacturer | Argelith Bodenkeramik H. Bitter | `info@argelith.com` | +49 5472 402 |
+| 4 | 35 | exporter | Skytouch Ceramic Pvt. Ltd. | `export@skytouchceramic.com` | +91 7046690666 |
+| 5 | 35 | other | Fliesenhandel Schittek GmbH | `info@fliesenhandel-schittek.de` | +49 40 7458850 |
+| 6 | 35 | manufacturer | Agrob Buchtal Solar Ceramics GmbH | `agrob-buchtal@deutsche-steinzeug.de` | +49 9435 391 0 |
+| 7 | 35 | retailer | Ceramics-Vertrieb | `info@ceramics-vertrieb.de` | +49 7163 5355682 |
+| 8 | 34 | marketplace_or_directory | Lieferanten.de | N/A | +49 3606 60800-0 |
 
-The top result's contact is `einkauf@`, which is German for purchasing. Rows 7 and 8 are Indian
-tile exporters, which is to say the searching exporter's own competitors, correctly classified and
-capped.
+The top result's contact is `einkauf@`, German for purchasing. Row 4 is an Indian tile exporter,
+which is to say the searching exporter's own competitor, correctly classified and capped. Row 2 is
+capped at 55 because its site could not be read.
+
+This is the weakest of the three runs, and it shows the recall limit honestly. A separate run of the
+same command on the same code returned a stronger set (85, 76, 68 in the top three, including a
+company with "Direktimport" in its registered name). Search results are not deterministic, so a
+cold start can land on a thinner candidate set. See assumption 5.
 
 ### 8.2 Basmati Rice to United Arab Emirates
-
-`openai/gpt-oss-120b`, 11 of 12 evaluated.
 
 | # | Score | Type | Company | Email | Phone |
 |---|---|---|---|---|---|
 | 1 | 94 | importer | Al Saqar General Trading Establishment | `saqartrd@eim.ae` | +971 2 6777792 |
-| 2 | 91 | importer | Khadem Sons General Trading CO | `hkhadim@emirates.net.ae` | N/A |
-| 3 | 86 | wholesale_distributor | Vasavi Aged Rice L.L.C | `sales@vasavirice.ae` | +971 55 8456050 |
-| 4 | 51 | retailer | Noon | N/A | N/A |
-| 5-8 | 35 | exporter | AHK Rice (PK), Alstoe India Exports, Ewebblers, DMS Trading | | |
+| 2 | 94 | wholesale_distributor | Pavit General Trading LLC | `pavitdxb@eim.ae` | +971 4 2561701 |
+| 3 | 92 | wholesale_distributor | Meridian PF General Trading LLC | `purchase@meridianpf.com` | +971 45644106 |
+| 4 | 84 | wholesale_distributor | Tulsi Global General Trading LLC | N/A | +971 586146400 |
+| 5 | 59 | wholesale_distributor | Source International | `info@sourceinternational.ae` | +971 50 664 3592 |
+| 6 | 49 | retailer | Carrefour UAE | N/A | N/A |
+| 7 | 35 | manufacturer | Gautam General Trading L.L.C. | N/A | +971 4 2353427 |
+| 8 | 35 | exporter | Ewebblers (Dhaanimaa Agro) | `business@ewebblers.com` | +91 99150 68470 |
 
-Query expansion generated Arabic here (`مستورد الأرز بسمتي الإمارات`), and the UAE legal-entity
-pattern put two genuine importers in the top two positions. All four Indian and Pakistani rice
-exporters that reached evaluation were capped at 35.
+The strongest of the three. Query expansion generated Arabic here
+(`مستوردين أرز بسمتي في الإمارات`), and the UAE legal-entity pattern accounts for all four of the
+top four. Row 3's contact is a `purchase@` procurement inbox.
 
 ### 8.3 Cotton Bed Linen to Netherlands
 
-`openai/gpt-oss-20b`, 5 of 10 evaluated.
+| # | Score | Type | Company | Email | Phone |
+|---|---|---|---|---|---|
+| 1 | 92 | importer | Textielimporteur.nl | `info@textielimporteur.nl` | +31 621 545000 |
+| 2 | 91 | wholesale_distributor | Smellink Group BV | `info@smellink.nl` | +31 74 3771000 |
+| 3 | 89 | retailer | CottonCounts | `info@cottoncounts.nl` | +31 70 3223579 |
+| 4 | 85 | importer | Ranatex | `info@ranatex.nl` | N/A |
+| 5 | 76 | wholesale_distributor | Hagatex B.V. | N/A | +31 20 6531303 |
+| 6 | 50 | wholesale_distributor | Stapelbeddengroothandel | N/A | 088 3322310 |
+| 7 | 35 | wholesale_distributor | British Wholesales | `help@britishwholesales.co.uk` | 01204 896528 |
+| 8 | 35 | retailer | King of Cotton | `sales@kingofcotton.co.uk` | 020 8332 7999 |
 
-| # | Score | Type | Company | Email |
-|---|---|---|---|---|
-| 1 | 92 | wholesale_distributor | Ranatex | `info@ranatex.nl` |
-| 2 | 80 | retailer | IKEA | N/A |
-| 3 | 51 | retailer | Swiss Sense | N/A |
-| 4 | 32 | retailer | frenchbedroom.co.uk | N/A |
-| 5 | 4 | unknown | coco-mat.com | N/A |
-
-This is the weakest of the three runs and it shows the failure mode honestly. By the time it ran,
-both stronger models had hit their daily token caps, so it fell back to `gpt-oss-20b` and lost half
-the funnel to throttling. The surviving ranking is still ordered sensibly, with a Dutch textile
-wholesaler above two furniture retailers above an out-of-market UK site, but with half the
-candidates missing it is thinner than the first two runs.
+Five Dutch buyers at 76 or above. Rows 7 and 8 are UK companies, capped because they are outside
+the target market despite matching the product well.
 
 ### 8.4 What the samples show
 
 * The competitor filter is the feature that matters. Across all three markets, every supplier-side
-  company that reached evaluation was classified correctly and capped, including one with a perfect
-  product match.
-* Legal-entity queries are the strongest discovery signal. `Fliesenhandel`, `Vertriebs-GmbH`,
-  `General Trading Establishment`: importers put their role in their registered name.
-* Localisation adapts per market, producing German, Arabic and Dutch query sets from one code path.
-
----
+  or out-of-market company that reached evaluation was classified correctly and capped.
+* Legal-entity queries are the strongest discovery signal. `Fliesenhandel`,
+  `General Trading Establishment`, `Textielimporteur`: importers put their role in their registered
+  name, and in two of three markets that pattern produced the top result.
+* Localisation adapts per market, producing German, Arabic and Dutch query sets, including a script
+  change, from one code path.
+* Results vary between runs. Germany returned a noticeably stronger set on a second run of the same
+  command. The samples here are single cold-start runs rather than a best-of selection.
 
 ## 9. Limitations and what I would build next
 
@@ -477,12 +489,12 @@ Known limits:
   rather than dropped, which trades some precision for recall.
 * Contacts are company-level (`info@`, `sales@`) rather than a named procurement decision maker.
 * One local language per market.
-* Free-tier LLM quotas were the binding constraint on the sample runs, not the design. Generating
-  the three sample sets consumed 300,000 free Groq tokens across two models in a day. Groq bills
-  reserved `max_tokens` against that budget, so the Groq backend caps requested output at 900
-  tokens, trims the evidence budget to 5,000 characters, and paces itself to about 5 calls per
-  minute. The Anthropic backend has none of those constraints and reads the full 14,000 character
-  evidence bundle.
+* The Groq backend is quota-bound. Its free tier caps tokens per day per model, and it bills
+  reserved `max_tokens` against that budget, so that backend caps requested output at 900 tokens,
+  trims the evidence budget to 5,000 characters, and paces itself to about 5 calls per minute.
+  The `claude-cli` and `anthropic` backends read the full 14,000 character bundle.
+* `claude-cli` is the slowest backend, at roughly two minutes per candidate, because it spawns a
+  process per call. It is the default anyway because it needs no API key.
 
 Next steps, in order of expected value:
 

@@ -3,9 +3,9 @@
     "product": "Cotton Bed Linen",
     "target_country": "Netherlands",
     "exporter_origin": "India",
-    "generated_at": "2026-08-01T18:20:07+00:00",
-    "llm_backend": "groq",
-    "model": "openai/gpt-oss-20b",
+    "generated_at": "2026-08-01T21:51:12+00:00",
+    "llm_backend": "claude-cli",
+    "model": "claude-sonnet-5",
     "scoring_weights": {
       "buyer_role_fit": 0.35,
       "product_match": 0.3,
@@ -17,12 +17,12 @@
       "\"Cotton Bed Linen\" importer Netherlands",
       "\"Cotton Bed Linen\" wholesale distributor Netherlands",
       "\"Cotton Bed Linen\" importers Netherlands",
-      "katoenen beddengoed importeur",
-      "katoenen beddengoed groothandel",
-      "katoenbeddengoed importeur",
-      "katoenen laken importeur",
-      "katoenen laken groothandel",
-      "katoenen laken distributeur",
+      "groothandel katoenen dekbedovertrekken",
+      "importeur beddengoed katoen",
+      "groothandel huishoudtextiel katoen",
+      "leverancier katoenen lakens hotellerie",
+      "groothandelaar bedlinnen katoen",
+      "importeur en distributeur textiel beddengoed",
       "Cotton Bed Linen import export BV",
       "Cotton Bed Linen handelsonderneming BV",
       "Cotton Bed Linen importeur Netherlands",
@@ -31,20 +31,96 @@
     ],
     "stats": {
       "queries_executed": 14,
-      "candidate_domains": 10,
-      "sites_scraped_ok": 8,
-      "pages_scraped": 25,
-      "candidates_evaluated": 5,
-      "evaluation_failures": 5,
-      "returned": 5
+      "candidate_domains": 12,
+      "sites_scraped_ok": 9,
+      "pages_scraped": 28,
+      "candidates_evaluated": 12,
+      "evaluation_failures": 0,
+      "returned": 8
     }
   },
   "importers": [
     {
+      "company_name": "Textielimporteur.nl",
+      "website": "https://www.textielimporteur.nl/",
+      "relevance_score": 92,
+      "match_reason": "Explicitly self-describes as an import partner for textiles and states 40+ years' experience in the 'bedtextiel markt' (bed textile market), a near-exact match for cotton bed linen. Based in Veenendaal, Netherlands, squarely in the target market. Caveat: current preferred supplier is in Pakistan, a competing sourcing origin, and only certifications (GOTS/Fairtrade) are mentioned, not specific product lines.",
+      "contact_email": "info@textielimporteur.nl",
+      "contact_phone": "+31 (0)621 54 50 54",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.textielimporteur.nl/"
+      ],
+      "company_type": "importer",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 95,
+        "product_match": 90,
+        "market_fit": 95,
+        "evidence_quality": 85,
+        "contactability": 90
+      },
+      "evidence_quote": "uw full service partner als het gaat om de import van verantwoord textiel",
+      "notes": ""
+    },
+    {
+      "company_name": "Smellink Group BV",
+      "website": "https://www.smellink.nl",
+      "relevance_score": 91,
+      "match_reason": "Smellink Group is a Dutch wholesaler (35+ years) explicitly selling bedlinnen (hoeslakens, lakens, kussenslopen, dekbedovertreksets) including hotel-quality cotton sheets to retail and hospitality buyers across the Netherlands. Its in-house-developed, worldwide-produced assortment and private-label program are a strong fit for an Indian cotton bed linen exporter. Caveat: the text confirms worldwide sourcing but never names specific import countries or India directly.",
+      "contact_email": "info@smellink.nl",
+      "contact_phone": "+31743771000",
+      "contact_linkedin": "https://www.linkedin.com/company/smellink-group-bv",
+      "sources_used": [
+        "https://www.smellink.nl",
+        "https://www.smellink.nl/contact/",
+        "https://www.smellink.nl/over-ons/",
+        "https://www.smellink.nl/collectie/retail/bedlinnen/lakens/",
+        "https://www.smellink.nl/collectie/hotel-leisure/bedlinnen/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 90,
+        "product_match": 90,
+        "market_fit": 95,
+        "evidence_quality": 88,
+        "contactability": 95
+      },
+      "evidence_quote": "Smellink Group is meer dan een traditionele groothandel in huishoud- en bedtextiel.",
+      "notes": ""
+    },
+    {
+      "company_name": "CottonCounts",
+      "website": "https://cottoncounts.nl",
+      "relevance_score": 89,
+      "match_reason": "CottonCounts is a Dutch bed/bath linen retailer in Poeldijk that states it buys textiles directly in bulk from manufacturers in India, China, Portugal and Italy, cutting out middlemen, and also runs a separate wholesale login and b2b.cottoncounts.nl portal. Product range (duvet covers, sheets, towels) matches cotton bed linen exactly, but the site is primarily consumer-facing retail rather than a declared import specialist.",
+      "contact_email": "info@cottoncounts.nl",
+      "contact_phone": "+31703223579",
+      "contact_linkedin": "https://nl.linkedin.com/in/cottoncounts",
+      "sources_used": [
+        "https://cottoncounts.nl",
+        "https://cottoncounts.nl/neem-contact-op/",
+        "https://cottoncounts.nl/showroom/",
+        "https://cottoncounts.nl/?srsltid=AfmBOoonngWHoci1ZTr-zJHbZb_zaVeQgWpv5t24g4_U2ncVHFSMd4UL"
+      ],
+      "company_type": "retailer",
+      "confidence": "high",
+      "score_breakdown": {
+        "buyer_role_fit": 78,
+        "product_match": 95,
+        "market_fit": 100,
+        "evidence_quality": 85,
+        "contactability": 95
+      },
+      "evidence_quote": "rechtstreeks in grote hoeveelheden textielproducten ingekocht bij fabrikanten in onder meer India, China, Portugal en Italië",
+      "notes": ""
+    },
+    {
       "company_name": "Ranatex",
       "website": "https://www.ranatex.nl/",
-      "relevance_score": 92,
-      "match_reason": "Ranatex is a Dutch importer and wholesale distributor of cotton bed linens, headquartered in Tilburg and operating in the Netherlands and Belgium. They explicitly state they import bed textiles and offer a broad range of bed linen products. The only caveat is that no phone contact is listed, limiting immediate outreach.",
+      "relevance_score": 85,
+      "match_reason": "Ranatex explicitly identifies as an importer and wholesaler of bed textiles based in Tilburg, sourcing from manufacturers in Europe and the Far East and selling only to dealers. It stocks 100% cotton duvet covers and cotton sheets alongside polyester/microfibre lines, so cotton is one of several materials, not the exclusive focus. Only a general info@ email was verified; no phone or LinkedIn was confirmed.",
       "contact_email": "info@ranatex.nl",
       "contact_phone": "N/A",
       "contact_linkedin": "N/A",
@@ -54,120 +130,128 @@
         "https://www.ranatex.nl/over-ons/",
         "https://www.ranatex.nl/product-categorie/dekbedovertrekken/"
       ],
-      "company_type": "wholesale_distributor",
+      "company_type": "importer",
       "confidence": "high",
       "score_breakdown": {
-        "buyer_role_fit": 95,
-        "product_match": 95,
-        "market_fit": 95,
-        "evidence_quality": 95,
-        "contactability": 60
+        "buyer_role_fit": 92,
+        "product_match": 78,
+        "market_fit": 97,
+        "evidence_quality": 90,
+        "contactability": 55
       },
-      "evidence_quote": "Ranatex is importeur en groothandel in beddengoed",
+      "evidence_quote": "Ranatex is importeur en groothandel in beddengoed, gevestigd in Tilburg.",
       "notes": ""
     },
     {
-      "company_name": "IKEA",
-      "website": "https://www.ikea.com/",
-      "relevance_score": 80,
-      "match_reason": "IKEA sells cotton bed linen in the Netherlands and operates a local Dutch website, indicating they import and distribute these products to consumers. They are primarily a retailer, so they may not act as a wholesale buyer.",
+      "company_name": "Hagatex B.V.",
+      "website": "https://hagatex.nl",
+      "relevance_score": 76,
+      "match_reason": "Hagatex is a Hoofddorp-based wholesale supplier ('GROOTHANDEL IN HOTELLINNEN') of bed, bath and table linen to Dutch horeca businesses, with duvet covers, sheets, pillowcases and hoeslakens as a direct product match. The site also brands itself as 'producent' sourcing exclusively from one Egyptian weaving mill, a strong existing-supplier loyalty that could limit interest in a new Indian cotton source. Only phone numbers were verified; no email or LinkedIn was found.",
       "contact_email": "N/A",
-      "contact_phone": "N/A",
-      "contact_linkedin": "https://linkedin.com/company/ikea",
+      "contact_phone": "+31206531303",
+      "contact_linkedin": "N/A",
       "sources_used": [
-        "https://www.ikea.com/",
-        "https://www.ikea.com/global/en/support/contact-ikea-submit-complaint/",
-        "https://www.ikea.com/global/en/stories/design/ikea-ps-2026-collection/",
-        "https://www.ikea.com/global/en/our-business/",
-        "https://www.ikea.com/nl/nl/cat/slaaptextiel-tl004/f/katoenen-dekbedovertrekken-f-materials--47458/",
-        "https://www.ikea.com/nl/en/cat/bed-linen-10651/"
+        "https://hagatex.nl",
+        "https://hagatex.nl/contact/",
+        "https://hagatex.nl/over-ons/",
+        "https://hagatex.nl/product-categorie/badlinnen/",
+        "https://hagatex.nl/about-us/",
+        "https://hagatex.nl/home/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "medium",
+      "score_breakdown": {
+        "buyer_role_fit": 60,
+        "product_match": 88,
+        "market_fit": 95,
+        "evidence_quality": 85,
+        "contactability": 55
+      },
+      "evidence_quote": "GROOTHANDEL IN HOTELLINNEN EN LINNENVERHUUR",
+      "notes": ""
+    },
+    {
+      "company_name": "Stapelbeddengroothandel",
+      "website": "https://stapelbeddengroothandel.nl",
+      "relevance_score": 50,
+      "match_reason": "Stapelbeddengroothandel.nl is a Dutch wholesaler supplying bunk beds, mattresses and bedding to institutional buyers (labor housing, hostels, emergency shelters). It lists a 'Bedtextiel' line including cotton bed linen per search snippets, but scraped pages only detail mattress covers, not confirmed cotton sheets, and no import statement is made.",
+      "contact_email": "N/A",
+      "contact_phone": "0883322310",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://stapelbeddengroothandel.nl",
+        "https://stapelbeddengroothandel.nl/contact/",
+        "https://stapelbeddengroothandel.nl/product-category/stapelbedden/",
+        "https://stapelbeddengroothandel.nl/product-category/bedtextiel/"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "low",
+      "score_breakdown": {
+        "buyer_role_fit": 55,
+        "product_match": 40,
+        "market_fit": 95,
+        "evidence_quality": 35,
+        "contactability": 55
+      },
+      "evidence_quote": "Als groothandel in stapelbedden biedt Stapelbeddengroothandel ongeëvenaarde duurzaamheid en veiligheid, perfect voor intensief gebruik.",
+      "notes": "adjusted: low model confidence"
+    },
+    {
+      "company_name": "British Wholesales",
+      "website": "https://www.britishwholesales.co.uk/",
+      "relevance_score": 35,
+      "match_reason": "British Wholesales is a UK-based (Bolton) wholesale import/export distributor explicitly selling cotton bed linen and cotton bedding in bulk, a strong product match. However every address, VAT registration and delivery reference is UK-specific with no mention of Netherlands operations or distribution, so it is not a credible buyer for the Dutch market despite the discovery query.",
+      "contact_email": "help@britishwholesales.co.uk",
+      "contact_phone": "01204896528",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.britishwholesales.co.uk/",
+        "https://www.britishwholesales.co.uk/contact-us/",
+        "https://www.britishwholesales.co.uk/about-us/",
+        "https://www.britishwholesales.co.uk/wholesale-pillows",
+        "https://www.britishwholesales.co.uk/bed-linen"
+      ],
+      "company_type": "wholesale_distributor",
+      "confidence": "medium",
+      "score_breakdown": {
+        "buyer_role_fit": 85,
+        "product_match": 90,
+        "market_fit": 10,
+        "evidence_quality": 85,
+        "contactability": 75
+      },
+      "evidence_quote": "British Wholesale is a leading provider of wholesale products and specialists in import and export of a multitude of products.",
+      "notes": "capped: not judged a buyer-side company"
+    },
+    {
+      "company_name": "King of Cotton",
+      "website": "https://www.kingofcotton.com/",
+      "relevance_score": 35,
+      "match_reason": "King of Cotton is a 140-year-old UK-headquartered brand that designs and sells its own luxury Egyptian cotton bed linen and towels direct to hotels and consumers via 8 European flagship stores and its ecommerce site — it is a supplier/retailer of finished linen, not a stated importer or wholesale sourcing buyer. Its listed stores are in London, Paris, Brussels, Nice, Warsaw and Marbella, with no Netherlands presence or import intent mentioned anywhere in the scraped text.",
+      "contact_email": "sales@kingofcotton.co.uk",
+      "contact_phone": "020 8332 7999",
+      "contact_linkedin": "N/A",
+      "sources_used": [
+        "https://www.kingofcotton.com/",
+        "https://www.kingofcotton.com/pages/contact",
+        "https://www.kingofcotton.com/pages/about",
+        "https://www.kingofcotton.com/collections/all",
+        "https://www.kingofcotton.com/how-to-make-your-bedroom-feel-like-a-luxury-hotel-room/",
+        "https://www.kingofcotton.com/nl",
+        "https://www.kingofcotton.com/nl-be/collections/egyptian-cotton-bed-linen",
+        "https://www.kingofcotton.com/nl?srsltid=AfmBOopEWMe1ATx96EiXja6vAlqWBzVeKfICONoEuQzL9TqUBIETFYL4"
       ],
       "company_type": "retailer",
       "confidence": "medium",
       "score_breakdown": {
-        "buyer_role_fit": 65,
-        "product_match": 95,
-        "market_fit": 95,
-        "evidence_quality": 90,
-        "contactability": 55
-      },
-      "evidence_quote": "Ours come in many different fabrics like natural sateen-woven from the finest yarn, cotton and lyocell.",
-      "notes": ""
-    },
-    {
-      "company_name": "Swiss Sense",
-      "website": "https://swisssense.nl",
-      "relevance_score": 51,
-      "match_reason": "Swiss Sense appears to sell cotton bed linen in the Netherlands, indicating potential local demand. The search snippet suggests they are a retailer rather than an importer, with no explicit import activity noted. Limited online presence reduces confidence in their sourcing capacity.",
-      "contact_email": "N/A",
-      "contact_phone": "N/A",
-      "contact_linkedin": "N/A",
-      "sources_used": [
-        "https://swisssense.nl",
-        "https://www.swisssense.nl/beddengoed/materiaal/katoen",
-        "https://www.swisssense.nl/beddengoed/type/dekbedovertrekken/materiaal/katoen",
-        "https://www.swisssense.nl/beddengoed/materiaal/biologisch-katoen"
-      ],
-      "company_type": "retailer",
-      "confidence": "low",
-      "score_breakdown": {
-        "buyer_role_fit": 50,
+        "buyer_role_fit": 20,
         "product_match": 90,
-        "market_fit": 70,
-        "evidence_quality": 20,
-        "contactability": 20
+        "market_fit": 20,
+        "evidence_quality": 65,
+        "contactability": 85
       },
-      "evidence_quote": "Katoenen beddengoed kopen? | Gratis verzending | Swiss Sense",
-      "notes": "capped: website content unavailable; adjusted: low model confidence; scrape: homepage unreachable (blocked, offline, or robots-disallowed)"
-    },
-    {
-      "company_name": "frenchbedroom.co.uk",
-      "website": "https://frenchbedroom.co.uk",
-      "relevance_score": 32,
-      "match_reason": "French Bedroom sells cotton bed linen in the UK, but the site shows no Dutch presence or import activity. It may source internationally but it is primarily a retailer, not a proven importer into the Netherlands.",
-      "contact_email": "N/A",
-      "contact_phone": "N/A",
-      "contact_linkedin": "N/A",
-      "sources_used": [
-        "https://frenchbedroom.co.uk",
-        "https://www.frenchbedroom.co.uk/romance-ruffle-cotton-bed-linen-set",
-        "https://www.frenchbedroom.co.uk/french-toile-berry-bed-linen-set"
-      ],
-      "company_type": "retailer",
-      "confidence": "low",
-      "score_breakdown": {
-        "buyer_role_fit": 15,
-        "product_match": 95,
-        "market_fit": 10,
-        "evidence_quality": 10,
-        "contactability": 0
-      },
-      "evidence_quote": "French Toile Berry Bed Linen Set | 100% Cotton Bed Linen Set with...",
-      "notes": "capped: not judged a buyer-side company; adjusted: low model confidence; scrape: homepage unreachable (blocked, offline, or robots-disallowed)"
-    },
-    {
-      "company_name": "coco-mat.com",
-      "website": "https://www.coco-mat.com/",
-      "relevance_score": 4,
-      "match_reason": "Limited evidence; site only offers a regional selector with no mention of import or distribution activities. No product details or buyer role statements found, so suitability as a buyer in the Netherlands is uncertain. Lacks contact information for outreach.",
-      "contact_email": "N/A",
-      "contact_phone": "N/A",
-      "contact_linkedin": "N/A",
-      "sources_used": [
-        "https://www.coco-mat.com/",
-        "https://www.coco-mat.com/netherlands/en/home/linen/bed-linen"
-      ],
-      "company_type": "unknown",
-      "confidence": "low",
-      "score_breakdown": {
-        "buyer_role_fit": 10,
-        "product_match": 0,
-        "market_fit": 0,
-        "evidence_quality": 10,
-        "contactability": 0
-      },
-      "evidence_quote": "",
-      "notes": "adjusted: low model confidence"
+      "evidence_quote": "Suppliers to the Finest Homes & Hotels in the World",
+      "notes": "capped: not judged a buyer-side company"
     }
   ]
 }
